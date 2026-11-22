@@ -6,8 +6,7 @@ One Claude Code plugin with a small local service and web app.
 
 - **Clarify** finds the places where a ticket can be read in more than one way and each reading leads to different code, asks only those questions, and saves what was answered and what was assumed.
 - **Track** records each decision made while coding, with who made it and a pointer to the code.
-- **Explain** asks the developer why a few of those decisions were made, and saves the answers with a rating.
-- **Grow** shows the developer's level per area on a backend or frontend ladder (junior, mid, senior, staff), built from their own commits and answers, and a personal plan with exercises on real spots in their code. A skill is Proven only after an interview-style drill. How it decides: [docs/grow-levels.md](docs/grow-levels.md).
+- **Grow** shows the developer's level per area on a backend or frontend ladder (junior, mid, senior, staff), built from their own commits and answers, and a personal plan with exercises on real spots in their code. It also asks the developer why their code and their logged decisions are the way they are, and saves the answers with a rating. A skill is Proven only after an interview-style drill. How it decides: [docs/grow-levels.md](docs/grow-levels.md).
 
 Developer profiles live in a SQLite file on the developer's machine and never leave it. Only the PR's "Decisions" section is shared with the team.
 
@@ -38,9 +37,10 @@ Needs Node.js 22.13 or later on your PATH. Then, in a repository with a `tickets
 
 | Command | What it does |
 | --- | --- |
+| `/devgym:start` | Once per machine: pick backend, frontend or both. After this, commits are read on their own |
 | `/devgym:clarify DEMO-1` | Ask the questions that change the code, save the assumption list |
 | `/devgym:track DEMO-1` | Start logging decisions for this coding session |
-| `/devgym:explain DEMO-1` | Explain 2 or 3 logged decisions, save answers and ratings |
+| `/devgym:grow DEMO-1` | After coding: explain 2 or 3 logged decisions, save answers and ratings |
 | `/devgym:pr-decisions DEMO-1` | Add the "Decisions" section to the pull request. Needs the GitHub CLI (`gh`), signed in |
 | `/devgym:pointers DEMO-1 12` | After the PR is opened or merged: move the pointers to its commit and check they resolve |
 | `/devgym:grow` | Show your level per area and a personal plan, from your own commits and answers |

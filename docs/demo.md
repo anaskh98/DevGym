@@ -16,10 +16,10 @@ before showing it.
 
 | # | Do | Show |
 | --- | --- | --- |
-| 1 | `claude plugin marketplace add anaskh98/DevGym` then `claude plugin install devgym@md-labs`. Start `claude` in the roomly clone, run `/mcp` | `plugin:devgym:devgym` connected |
+| 1 | `claude plugin marketplace add anaskh98/DevGym` then `claude plugin install devgym@md-labs`. Start `claude` in the roomly clone, run `/mcp`, then `/devgym:start backend` | `plugin:devgym:devgym` connected; tracks saved |
 | 2 | `/devgym:clarify DEMO-1`. Answer two questions as the PO, skip the rest. Then, in this repo, `pnpm eval:save-run` | The table of questions: 2 "answered by PO", the rest "assumed by dev" |
 | 3 | On a branch, `/devgym:track DEMO-1`, then ask Claude to implement the ticket. Override one of its choices | The edit hook's reminders; decisions logged as AI, dev, and dev changed AI |
-| 4 | `/devgym:explain DEMO-1` and answer the 2 or 3 questions | Ratings: clear, partial, not yet |
+| 4 | `/devgym:grow DEMO-1` and answer the 2 or 3 questions | Ratings: clear, partial, not yet |
 | 5 | Push, open the PR, `/devgym:pr-decisions DEMO-1`. Squash merge on GitHub, `git pull`, then `/devgym:pointers DEMO-1 <pr>` | The "Decisions" section in the PR; after the merge, every pointer resolves at the merge commit |
 | 6 | `/devgym:grow`, then `/devgym:grow open` | Evidence links (they open the Track at the decision), one "tentative" claim; add an "I disagree" note, reload, it is still there |
 | 7 | In this repo, `pnpm eval`, then open Eval in the web app | The five scores and the failure log. Track and Grow say "Not run yet" until EV-2 and EV-4 exist |

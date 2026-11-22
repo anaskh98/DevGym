@@ -8,7 +8,7 @@
     {
       "name": "devgym",
       "source": "./packages/plugin",
-      "description": "DevGym: Clarify tickets, Track decisions, Explain and Check your work, and Grow your level. Profiles stay on your machine."
+      "description": "DevGym: Start once, Clarify tickets, Track decisions, Check your work, and Grow your level (with why questions on your code). Profiles stay on your machine."
     }
   ]
 }

@@ -1,7 +1,7 @@
 ---
 name: grow
-description: Show the developer's level on the backend or frontend ladder, built from their own commits and answers, and a personal growth plan with exercises on real spots in their code. Also runs interview drills, explains why an item has its state, and shows growth over time. With "open", opens the saved report in the browser. Use when the user runs /grow, asks for a growth plan, coaching, their level, what to study next, a drill, or to see their growth report.
-argument-hint: "[open | drill <item-id> | why <item-id> | history]"
+description: Show the developer's level on the backend or frontend ladder, built from their own commits and answers, and a personal growth plan with exercises on real spots in their code. Asks the developer why their code and the decisions logged on a ticket are the way they are, and saves the answers with a rating. Also runs interview drills, explains why an item has its state, and shows growth over time. With "open", opens the saved report in the browser. Use when the user runs /grow or /explain, asks for a growth plan, coaching, their level, what to study next, a drill, to see their growth report, finishes a ticket, or asks to be quizzed on or to explain the decisions in their work.
+argument-hint: "[<ticket-id> | open | drill <item-id> | why <item-id> | history]"
 ---
 
 # Grow
@@ -37,8 +37,7 @@ this machine only and stops when this Claude Code session ends. If the call fail
 
 Call `grow_status`.
 
-- If `tracks` is empty, ask once: "Do you work on backend, frontend, or both?" Call `set_grow_tracks` with the
-  answer, then call `grow_status` again.
+- If `tracks` is empty, DevGym is not set up yet. Say to run `/devgym:start` first (once per machine) and stop.
 - Show any `ladders[].warning` and the `catch_up.note` in one line each, if present.
 - Show `text` exactly as returned, in a code block. Do not change it.
 - If `history_scan.more_left` is true, say once that Grow is reading older commits in batches
@@ -77,8 +76,11 @@ Say in one line that the plan is saved on this machine only.
 
 ### Step 3: Questions and drills
 
-If `questions` is not empty, offer to answer them now (at most 3). The developer can say "later".
-Ask them as in **Asking a question** below.
+Questions come from two places. Offer at most 3 in all, in this order. The developer can say "later".
+
+1. **This session's ticket.** Call `get_track` with the session id. If it has a `ticket_id`, call `list_decisions`
+   with it, pick as in **Picking decisions** below, and ask as in **Asking about a decision**.
+2. **Their code.** Then the `questions` from `grow_status`, as in **Asking a question** below.
 
 If `drills_ready` is not empty, say which items are ready for a drill and how to start one:
 `/devgym:grow drill <item-id>`.
@@ -105,6 +107,41 @@ One question at a time:
    - Only if the answer names the trade-off, copy those exact words into `tradeoff_quote`.
    Rate what they said, not what they meant. Never rate up to be kind: a wrong `clear` hides the gap this exists to find.
 5. Tell them the rating in a few words. For `partial` or `not_yet`, give the missing piece in one or two sentences.
+
+## `<ticket-id>`: questions on one ticket
+
+Any argument that is not `open`, `drill`, `why` or `history` is a ticket id. This is for right after coding a
+ticket: the developer ships this code, so they should be able to explain it. Practice, not an exam. Be direct and kind.
+
+1. Call `list_decisions` with the ticket id. If the ticket does not exist, say so and stop: do not open the report or
+   do anything else. If it has no decisions, say so, suggest `/devgym:track <ticket-id>` while
+   coding next time, then offer the `questions` from `grow_status` instead.
+2. Pick 2 or 3 as in **Picking decisions**, and ask them as in **Asking about a decision**.
+3. Wrap up with a short table: decision, rating. Add one line on what to look at again, if anything. Say the answers
+   are saved on this machine only, and that `/devgym:grow` shows how they count.
+
+### Picking decisions
+
+Pick the decisions where understanding matters most. Prefer, in this order:
+
+1. Decisions with `explain_back_count` of 0.
+2. Origin `ai`: Claude chose it, so the developer may not know why.
+3. Decisions that would be costly to get wrong: data, security, limits, error handling, structure.
+
+Pick 3 when there are enough good ones, otherwise 2. With a single decision, ask about that one.
+Never ask about a decision whose origin is `dev` only to fill the count: the developer made that choice themself.
+Skip a decision that is already one of the `questions` from `grow_status`, so it is not asked twice.
+
+### Asking about a decision
+
+As in **Asking a question**, with these changes:
+
+- Word the question from the decision's `summary`: say **what** was decided and **where** (file and function), and
+  ask **why**. Do not give away the reason, and do not name any of the `alternatives` ("instead of showing an error"
+  gives one away). Ask what else could have been done, or what would go wrong another way.
+- Call `ask_question` with the session id, the `decision_id`, and the exact text. Pass `item_id` when the decision has
+  no ladder item but one clearly fits (for example `BE.ERR.M2` for handling a failed outside call). If it is refused
+  because no item fits, ask anyway, give feedback, and say this answer is not saved.
 
 ## `drill <item-id>`
 

@@ -19,8 +19,8 @@ All profile data stays on the developer's machine.
 | **Track** (`/track <ticket>`) | Tracks a coding session. A hook records which files Claude edits (paths only). Each real choice is logged as a decision: summary, alternatives, origin (`ai`, `dev`, `dev_changed_ai`), and a pointer to the code (file, function, commit). Never the code itself. |
 | **Pointers** (`/pointers`) | Checks each decision's pointer still finds its code, and moves pointers to the merge commit after a PR merges. Uses tree-sitter for function names. |
 | **PR Decisions** (`/pr-decisions`) | Writes a "Decisions" section into the pull request: assumptions, decisions, who chose, where. No profile data. |
-| **Explain** (`/explain`) | After coding, asks the developer "why" about 2 or 3 decisions and rates the answer `clear`, `partial` or `not_yet`. |
-| **Grow** (`/grow`) | Today: writes 1 to 3 focus areas from saved observations, each citing evidence, with one exercise. `/grow open` shows a local web report. |
+| **Start** (`/start`) | Once per machine: saves backend, frontend or both, and checks the git email. |
+| **Grow** (`/grow`) | Today: writes 1 to 3 focus areas from saved observations, each citing evidence, with one exercise. `/grow <ticket>` asks "why" about 2 or 3 decisions (what Explain used to do) and rates the answer `clear`, `partial` or `not_yet`. `/grow open` shows a local web report. |
 
 **Tech:** TypeScript, Node 22 (built-in `node:sqlite`), an MCP server over stdio, Claude Code hooks (PostToolUse
 for edits), zod, an esbuild bundle committed inside the plugin, a small local web app for the report. Profiles live
